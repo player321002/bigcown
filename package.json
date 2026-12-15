@@ -1,0 +1,16 @@
+{
+  "name": "bigconv",
+  "version": "1.0.0",
+  "description": "Смена формата/расширения очень больших файлов: чанковая загрузка с докачкой, потоковая запись на диск, FFmpeg",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

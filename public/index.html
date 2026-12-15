@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BigConv — смена формата больших файлов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>BigConv</h1>
+      <p>Смена формата и расширения файлов любого размера. Файл уходит на сервер частями и докачивается после обрыва.</p>
+    </header>
+
+    <section class="setup" aria-label="Параметры">
+      <label class="drop" id="drop" for="file">
+        <input type="file" id="file">
+        <span class="drop-title" id="dropTitle">Выберите файл или перетащите сюда</span>
+        <span class="drop-meta" id="dropMeta">Ограничения по размеру в приложении нет</span>
+      </label>
+
+      <div class="fields">
+        <label>
+          <span>Формат результата</span>
+          <input id="ext" list="exts" value="mp4" maxlength="11" autocomplete="off" spellcheck="false">
+          <datalist id="exts">
+            <option value="mp4"><option value="mkv"><option value="webm"><option value="mov"><option value="avi">
+            <option value="mp3"><option value="m4a"><option value="wav"><option value="flac"><option value="ogg">
+          </datalist>
+        </label>
+        <label>
+          <span>Что сделать с файлом</span>
+          <select id="mode">
+            <option value="remux">Пересобрать контейнер, без перекодирования</option>
+            <option value="transcode">Перекодировать</option>
+            <option value="rename">Только сменить расширение</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint" id="modeHint"></p>
+
+      <div class="actions">
+        <button class="primary" id="start" disabled>Начать</button>
+        <button id="pause" hidden>Пауза</button>
+        <button class="quiet" id="cancel" hidden>Отменить и удалить файлы</button>
+      </div>
+    </section>
+
+    <section class="job" id="job" aria-live="polite" hidden>
+      <div class="job-head">
+        <span class="badge" id="badge" data-phase="prepare">Подготовка</span>
+        <span class="pct" id="pct">0%</span>
+      </div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="barFill"></i></div>
+
+      <dl class="stats">
+        <div><dt id="sLabel1">Передано</dt><dd id="sDone">—</dd></div>
+        <div><dt id="sLabel2">Скорость</dt><dd id="sSpeed">—</dd></div>
+        <div><dt id="sLabel3">Осталось</dt><dd id="sEta">—</dd></div>
+        <div><dt>Части</dt><dd id="sChunks">—</dd></div>
+      </dl>
+
+      <div class="mapwrap" id="mapWrap">
+        <canvas id="map" aria-label="Карта частей файла"></canvas>
+        <ul class="legend">
+          <li><i class="c-pending"></i>ждёт</li>
+          <li><i class="c-flight"></i>отправляется</li>
+          <li><i class="c-done"></i>на сервере</li>
+          <li><i class="c-fail"></i>ошибка</li>
+        </ul>
+      </div>
+
+      <p class="note" id="note" role="status"></p>
+
+      <div class="result" id="result" hidden>
+        <a class="button primary" id="dl" href="#">Скачать результат</a>
+        <button id="clean">Удалить временные файлы</button>
+        <button class="quiet" id="again">Новый файл</button>
+      </div>
+    </section>
+
+    <p class="note standalone" id="lastNote" role="status"></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
